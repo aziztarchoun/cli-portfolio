@@ -1,6 +1,6 @@
 # aziztarchoun
 
-An interactive CLI portfolio card. Run a single command to explore my profile, skills, experience, education, and GitHub activity — right from your terminal.
+My portfolio in your terminal: who I am, what I've built, where I've worked and how to reach me. It shares its look with [my website](https://aziztarchoun.github.io/portfolio/).
 
 ## Quick Start
 
@@ -17,83 +17,46 @@ npm install -g aziztarchoun
 aziztarchoun
 ```
 
-## What You Get
+## Using it
 
-An interactive menu that lets you browse through the following sections:
+Move with the arrow keys and press Enter to open a section. Press `t` to change the colors and `q` to quit.
 
-- **About** -- Summary, education, location, and contact details.
-- **GitHub** -- Live profile stats and repositories fetched from the GitHub API.
-- **Skills** -- Languages, frameworks, and tools I work with.
-- **Experience** -- Work history and internship details.
-- **Education** -- Degree information and relevant coursework.
-- **Contact** -- Email, LinkedIn, GitHub, and location.
+- In **projects**, Enter opens the selected project in your browser.
+- In **contact**, Enter or `c` copies my email.
+- **snake** is a game where you eat my skills. You can also start it with `npx aziztarchoun snake`.
+- Prefer no motion? Run `npx aziztarchoun --still`.
 
-Use the arrow keys to navigate and press Enter to select a section. Each section displays inside a styled terminal card. Select "Back to menu" to return, or "Exit" to quit.
-
-## Requirements
-
-- Node.js >= 18.0.0
-
-Node 18+ is required because the GitHub section uses the built-in `fetch` API.
-
-## Project Structure
-
-```
-aziztarchoun/
-  bin/
-    cli.js            # Entry point
-  src/
-    header.js         # Header card displayed on every screen
-    menu.js           # Interactive menu loop
-    sections/
-      about.js        # About me
-      github.js       # Live GitHub profile and repos
-      skills.js       # Technical skills
-      experience.js   # Work experience
-      projects.js     # Education
-      contact.js      # Contact information
-```
-
-## Dependencies
-
-| Package   | Purpose                          |
-|-----------|----------------------------------|
-| boxen     | Styled terminal boxes            |
-| chalk     | Colored terminal output          |
-| inquirer  | Interactive command-line prompts  |
-
-## How It Works
-
-1. The CLI clears the terminal and renders a header card with my name, role, stack, and links.
-2. An interactive list menu is displayed below the header.
-3. When a section is selected, the screen clears, the header redraws at the top, and the section content renders underneath.
-4. The GitHub section calls the public GitHub REST API (unauthenticated) to fetch live profile stats and repository data. If the request fails (no internet, rate limit), it falls back gracefully with an error message.
-5. A "Back to menu" prompt appears at the bottom of every section to return to the main menu.
-
-## Local Development
-
-Clone the repository and install dependencies:
+You can also print one section directly:
 
 ```sh
-git clone https://github.com/aziztarchoun/aziztarchoun.git
-cd aziztarchoun
+npx aziztarchoun projects
+```
+
+The sections are `about`, `projects`, `experience`, `education`, `skills`, `github` and `contact`. The GitHub section shows live data from the public GitHub API.
+
+It needs Node.js 18 or newer.
+
+## Development
+
+```sh
+git clone https://github.com/aziztarchoun/cli-portfolio.git
+cd cli-portfolio
 npm install
+npm start
 ```
 
-Run it locally:
-
-```sh
-node bin/cli.js
-```
-
-## Author
-
-**Aziz Tarchoun**
-Business Intelligence Student | Web Developer
-
-- Email: aziz.tarchoun04@gmail.com
-- LinkedIn: https://linkedin.com/in/aziz-tarchoun-1676b0216
-- GitHub: https://github.com/aziztarchoun
+| File              | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `src/data.js`     | All the content. Edit this to update the card |
+| `src/sections.js` | Renders each section                          |
+| `src/github.js`   | Loads live data from GitHub                   |
+| `src/views.js`    | The menu and the interactive sections         |
+| `src/banner.js`   | The big name at the top                       |
+| `src/theme.js`    | The color themes                              |
+| `src/screen.js`   | Draws the screen and reads the keyboard       |
+| `src/object.js`   | Draws the 3D shapes from `src/shapes.js`      |
+| `src/snake.js`    | The game                                      |
+| `src/actions.js`  | Opens links and copies text                   |
 
 ## License
 
